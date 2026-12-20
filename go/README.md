@@ -4,10 +4,10 @@ The application's health checks on a page of a [Halogen](https://github.com/halo
 
 ## Installation
 
-Add the module to your application:
+The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
 
 ```shell
-go get github.com/halogenhq/halogen-health/go@main
+go get "github.com/halogenhq/halogen-health/go@$(git ls-remote https://github.com/halogenhq/halogen-health release/0.5 | cut -f1)"
 ```
 
 Say who sees the results, which name your services and may quote their errors, and who runs the checks:
@@ -88,7 +88,7 @@ panel.CatalogTranslations(health.Catalog, "vi", healthVi)
 
 | github.com/halogenhq/halogen-health/go | halogenhq.dev/halogen |
 |---|---|
-| unreleased | v0.0.0-20261218205335-b46086622474 |
+| unreleased | v0.0.0-20261220143132-b823534b03fc |
 
 The `compatibility` workflow runs the [plugin directory](https://github.com/halogenhq/plugins)'s check on the version that `go.mod` requires. The check signs in `CheckUser`, which sees the results and runs the checks.
 
