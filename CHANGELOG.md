@@ -4,20 +4,17 @@ All notable changes to `halogen-health` are documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
 ### Added
 
-- `HealthText`, the plugin's catalog, is public, so an application rewords its messages or gives it another locale with the panel's `catalog_translations::<HealthText>(locale, json)`.
-- The plugin's checks go by the same names in both editions, which the panel lists among its abilities and its grant hooks answer: `HealthPolicy::view` for the Health page and the home dashboard's card, and `RunHealthChecks::authorize` for **Run checks**.
-- Vietnamese, beside English, in both editions: the plugin's catalog has `lang/vi.json`, key for key of `lang/en.json`.
-- The catalog names the checks that laravel-health builds in, and the table of runs has a heading, both in the request's locale. A check that the application names or labels keeps its label.
-- A Health page with a card for each of the application's checks, which shows what the check measured or else its status in words, as Healthy, the runs before the last one and an action that runs the checks, five times a minute at most for each user.
-- The number of checks that need attention, in the sidebar and on the home dashboard.
-- Running the checks works on a panel with `database_transactions` too: they run once the action's transaction commits. A run that fails is reported, and its toast says so.
-- The plugin's texts in an English catalog.
-- `CheckUser`, whom the plugin directory's check signs in.
+- A Health page, over Spatie's laravel-health, has a card for each of the application's checks with what it measured or its status in words, and a table of the runs before the last one.
+- **Run checks** runs every check and keeps the run once the action's transaction commits, five times a minute at most for each user, and its toast says when the run fails.
+- The sidebar and a card on the home dashboard count the checks that need attention.
+- The panel brings laravel-health's commands and its table of runs, beside any other Spatie package, and the Go module makes the port's database store its first store.
+- The catalog words laravel-health's built-in checks and what they find in the request's locale, in English and Vietnamese, and `catalog_translations::<HealthText>` (`CatalogTranslations(health.Catalog, ...)`) rewords it or adds a locale.
+- The panel lists the plugin's checks among its abilities as `HealthPolicy::view` and `RunHealthChecks::authorize`, which a roles plugin grants.
+- `CheckUser` is the user whom the plugin directory's check signs in.
 
-### Fixed
-
-- A check's card words what laravel-health's own checks find, and a check that didn't finish, in the request's locale, with the numbers that the check measured. It showed laravel-health's English.
-- A run's status in the runs' table reads in the request's locale, as the rest of the page does. It read in English, the catalog's words at boot.
-- In Rust, laravel-health's service provider registers beside another Spatie package, whether the application or another plugin brings it.
+[Unreleased]: https://github.com/halogenhq/halogen-health/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/halogenhq/halogen-health/releases/tag/v0.1.0

@@ -4,10 +4,10 @@ The application's health checks on a page of a [Halogen](https://github.com/halo
 
 ## Installation
 
-The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
+The module requires Halogen 0.5 on Laravel 0.4:
 
 ```shell
-go get "github.com/halogenhq/halogen-health/go@$(git ls-remote https://github.com/halogenhq/halogen-health release/0.5 | cut -f1)"
+go get github.com/halogenhq/halogen-health/go@v0.1.0
 ```
 
 Say who sees the results, which name your services and may quote their errors, and who runs the checks:
@@ -40,7 +40,7 @@ The panel installs laravel-health, with its commands and its `health_check_resul
 
 ## Grant the checks to roles
 
-The panel lists the plugin's checks among its abilities, under the names that a roles plugin keeps its grants by. The Rust edition gives them the same names.
+The panel lists the plugin's checks among its abilities, under the names that a roles plugin keeps its grants by. Halogen for Laravel Rust gives them the same names.
 
 | Ability | Decides | Asks |
 |---|---|---|
@@ -88,7 +88,7 @@ panel.CatalogTranslations(health.Catalog, "vi", healthVi)
 
 | github.com/halogenhq/halogen-health/go | halogenhq.dev/halogen |
 |---|---|
-| unreleased | v0.0.0-20261220152640-47c2a36d374e |
+| v0.1 | v0.5 |
 
 The `compatibility` workflow runs the [plugin directory](https://github.com/halogenhq/plugins)'s check on the version that `go.mod` requires. The check signs in `CheckUser`, which sees the results and runs the checks.
 
